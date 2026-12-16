@@ -71,7 +71,7 @@ Puzzle files store the available ingredients, the clue sequence and the Intensit
 
 - `rule` joins two facts from `facts.ts`: *requires* / *must be paired with* (level 3 when led by a named ingredient, else 4), *cannot be paired with* (same), *at least one of these is true* (4), *exactly one of these is true* and *if and only if* (5). A few facts only make sense after a named ingredient and are measured against it: "a natural ingredient" (another component), "a heavier binder", "two other components of the same origin". After an ingredient, the generator avoids counts ("at least one demonic component") because it's unclear whether the ingredient itself counts.
 - `rank` picks out a component by rank (the heaviest, the least volatile…) and says something about it: its slot, origin, other stat, or how it compares with the opposite rank. Clues about the middle rank are written but switched off (`MIDDLE_RANK_CLUES` in `generator.ts`), because with ties it isn't clear which component is "the middle".
-- `anyOrigin` constrains every component of an origin without saying one exists: "Any natural component cannot be heavier than the binder." It's vacuously true when there are none.
+- `anyOrigin` constrains every component of an origin without saying one exists: "Any natural component other than the binder cannot be heavier than the binder." It's vacuously true when there are none.
 
 The generator samples rule clues (there are tens of thousands of fact pairs per shelf) and spreads its picks across clue *families* (`clueFamily`), so one puzzle doesn't lean on a single shape.
 

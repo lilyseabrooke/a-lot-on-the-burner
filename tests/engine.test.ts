@@ -149,7 +149,7 @@ group('clues', () => {
       'The heaviest and lightest components cannot share an origin.',
     );
     expect(describe({ kind: 'anyOrigin', origin: 'natural', must: false, prop: { p: 'vsSlot', slot: 'binder', stat: 'weight' } })).toBe(
-      'Any natural component cannot be heavier than the binder.',
+      'Any natural component other than the binder cannot be heavier than the binder.',
     );
     expect(describe({ kind: 'anyOrigin', origin: 'artificial', must: false, prop: { p: 'vsOrigin', other: 'natural', stat: 'weight' } })).toBe(
       'No artificial component can be heavier than a natural component.',
