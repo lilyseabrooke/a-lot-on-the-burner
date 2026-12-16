@@ -523,7 +523,8 @@ function describeAny(spec: Extract<ClueSpec, { kind: 'anyOrigin' }>): string {
   const subject = `Any ${origin} component ${must ? 'must' : 'cannot'}`;
   switch (prop.p) {
     case 'vsSlot':
-      return `${subject} be ${heavier(prop.stat, true)} than the ${prop.slot}.`;
+      // The slot itself is exempt (see anyHolds), so say so rather than imply it can't be of this origin.
+      return `Any ${origin} component other than the ${prop.slot} ${must ? 'must' : 'cannot'} be ${heavier(prop.stat, true)} than the ${prop.slot}.`;
     case 'bound':
       return prop.stat === 'weight'
         ? `${subject} weigh ${prop.op === 'over' ? 'more' : 'less'} than ${prop.n}.`
